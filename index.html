@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>救回豬豬｜正祥的勇氣大冒險</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ========== 開始畫面 ========== -->
+  <section class="screen active" id="screen-start">
+    <div class="scene">
+      <div class="scene-art" id="start-art"></div>
+      <h1 class="title">救回豬豬！</h1>
+      <p class="subtitle">正祥的勇氣大冒險</p>
+      <div class="dialogue-box">
+        <div class="dialogue-avatar" id="xiangwen-avatar-start"></div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">向雯姐姐</div>
+          <div class="dialogue-text">
+            正祥，豬豬被一個神秘的魔術師抓走了！<br>
+            我們要一起闖過 5 個關卡，把豬豬救回來！
+          </div>
+        </div>
+      </div>
+      <button class="btn" id="btn-start">開始冒險！</button>
+    </div>
+  </section>
+
+  <!-- ========== 遊戲主畫面（共用骨架） ========== -->
+  <section class="screen" id="screen-game">
+    <div class="top-bar">
+      <div class="progress-track" id="progress-track"></div>
+    </div>
+
+    <!-- 關前小對話 -->
+    <div id="game-intro" class="scene">
+      <div class="scene-art" id="game-intro-art"></div>
+      <div class="dialogue-box">
+        <div class="dialogue-avatar" id="game-intro-avatar"></div>
+        <div class="dialogue-content">
+          <div class="dialogue-name" id="game-intro-name"></div>
+          <div class="dialogue-text" id="game-intro-text"></div>
+        </div>
+      </div>
+      <button class="btn" id="btn-play">開始挑戰</button>
+    </div>
+
+    <!-- 遊戲進行區（各關自行填入內容） -->
+    <div id="game-play" class="scene" style="display:none;">
+      <h2 class="title" id="play-title" style="font-size:1.3rem;"></h2>
+      <p class="hint-text" id="play-hint"></p>
+      <div id="play-area" style="width:100%; display:flex; flex-direction:column; align-items:center; flex:1; justify-content:center;"></div>
+      <div class="feedback" id="play-feedback"></div>
+    </div>
+
+    <!-- 過關結果 -->
+    <div id="game-result" class="scene" style="display:none;">
+      <div class="scene-art" id="result-art"></div>
+      <h2 class="title">闖關成功！</h2>
+      <div class="stars" id="result-stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+      <div class="clue-card">
+        <div class="clue-icon" id="clue-icon"></div>
+        <div class="clue-text" id="clue-text"></div>
+      </div>
+      <button class="btn" id="btn-next">前往下一關</button>
+    </div>
+  </section>
+
+  <!-- ========== 結局畫面 ========== -->
+  <section class="screen" id="screen-end">
+    <div class="scene">
+      <div class="scene-art" id="end-art"></div>
+      <h1 class="title">豬豬回家了！</h1>
+      <div class="dialogue-box">
+        <div class="dialogue-avatar" id="zhuzhu-avatar-end"></div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">豬豬</div>
+          <div class="dialogue-text">
+            謝謝你，正祥！你真是太勇敢、太棒了！<br>
+            我們一起回家吃點心吧！
+          </div>
+        </div>
+      </div>
+      <div class="stars" id="end-stars" style="font-size:2.6rem;">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+      <button class="btn" id="btn-restart">再玩一次</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="assets.js"></script>
+<script src="levels/level1.js"></script>
+<script src="levels/level2.js"></script>
+<script src="levels/level3.js"></script>
+<script src="levels/level4.js"></script>
+<script src="levels/level5.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
